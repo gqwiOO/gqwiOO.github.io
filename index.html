@@ -3,254 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volodymyr Tverdokhlibov · Unity & AI Agents Engineer</title>
-<meta name="description" content="Unity game developer building multi-agent AI systems for game development: orchestration, MCP tooling, automated quality gates.">
+<title>Volodymyr Tverdokhlibov · Unity developer</title>
+<meta name="description" content="Unity game developer. I ship mobile and Steam games and build the agent tooling my studio uses to make them.">
 <style>
   :root {
-    --bg: #0c0e11; --panel: #14171c; --line: #262b33; --text: #e6e8eb; --muted: #9aa3ad;
-    --green: #6ee7a0; --amber: #f5b544; --cyan: #67d4f0; --purple: #c4a7ff;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --paper: #faf8f4; --ink: #1d1b18; --soft: #5f5a52; --rule: #e3ded5; --accent: #b4532a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
-  .kicker { font: 13px var(--mono); color: var(--green); letter-spacing: .04em; }
-  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 12px 0 8px; }
-  .role { font-size: 20px; color: var(--muted); margin: 0 0 20px; }
-  .lead { max-width: 720px; font-size: 18px; margin: 0 0 24px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a { font: 14px var(--mono); padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); }
-  .links a:hover { border-color: var(--green); text-decoration: none; }
-  nav { position: sticky; top: 0; background: rgba(12,14,17,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); z-index: 5; }
-  nav .wrap { display: flex; gap: 22px; padding-top: 12px; padding-bottom: 12px; font: 14px var(--mono); overflow-x: auto; }
-  nav a { color: var(--muted); white-space: nowrap; }
-  section { padding: 56px 0 8px; }
-  h2 { font-size: 26px; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 32px 0 0; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .stat b { display: block; font: 600 24px var(--mono); color: var(--green); }
-  .stat span { color: var(--muted); font-size: 14px; }
-  .diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; overflow-x: auto; }
-  .diagram svg { display: block; min-width: 820px; width: 100%; height: auto; }
-  .caption { color: var(--muted); font-size: 14px; margin: 10px 2px 0; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-  .card h3 { margin: 0 0 4px; font-size: 19px; }
-  .stack { font: 12.5px var(--mono); color: var(--muted); margin: 0 0 12px; }
-  .card p { margin: 0 0 10px; }
-  .card ul { margin: 0; padding-left: 18px; }
-  .card li { margin: 4px 0; }
-  .tag { display: inline-block; font: 12px var(--mono); padding: 2px 8px; border-radius: 99px; border: 1px solid; margin-right: 6px; }
-  .t-orch { color: var(--purple); } .t-code { color: var(--amber); } .t-tool { color: var(--cyan); } .t-qa { color: var(--green); }
-  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .game { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .game b { display: block; margin-bottom: 4px; }
-  .game span { color: var(--muted); font-size: 14px; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .skills h4 { margin: 0 0 8px; font: 600 13px var(--mono); color: var(--green); text-transform: uppercase; letter-spacing: .05em; }
-  .skills p { margin: 0; color: var(--text); }
-  footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 88px 0 36px; }
+  h1 { font: 600 44px/1.1 var(--serif); margin: 0 0 10px; letter-spacing: -.01em; }
+  .role { color: var(--soft); font-size: 19px; margin: 0 0 22px; }
+  .intro { font-size: 19px; margin: 0 0 18px; }
+  .contact { color: var(--soft); font-size: 15px; }
+  .contact a { margin-right: 18px; }
+  section { border-top: 1px solid var(--rule); padding: 40px 0 12px; }
+  h2 { font: 600 26px/1.2 var(--serif); margin: 0 0 18px; }
+  h3 { font-size: 18px; margin: 0 0 2px; }
+  .meta { color: var(--soft); font-size: 14.5px; margin: 0 0 8px; }
+  .item { margin: 0 0 30px; }
+  .item p { margin: 0 0 8px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  figure { margin: 0 0 34px; }
+  video { width: 100%; border-radius: 6px; border: 1px solid var(--rule); background: #111; display: block; }
+  figcaption { color: var(--soft); font-size: 14.5px; margin-top: 8px; }
+  .games li { margin: 6px 0; }
+  .skills p { margin: 0 0 10px; }
+  .skills b { font-weight: 600; }
+  footer { border-top: 1px solid var(--rule); margin-top: 28px; padding: 28px 0 64px; color: var(--soft); font-size: 15px; }
 </style>
 </head>
 <body>
+<div class="wrap">
 
 <header>
-  <div class="wrap">
-    <div class="kicker">// unity · ai agents · game development</div>
-    <h1>Volodymyr Tverdokhlibov</h1>
-    <p class="role">Unity Developer &amp; AI Agents Engineer</p>
-    <p class="lead">I ship mobile and Steam games in Unity and build the multi-agent system my studio uses to make them: an orchestrator that routes tasks to Claude Code and Codex agents, Unity tooling those agents drive through MCP and CLI bridges, and automated quality gates before any change is merged.</p>
-    <div class="links">
-      <a href="mailto:l2fxx6@gmail.com">l2fxx6@gmail.com</a>
-      <a href="https://github.com/gqwiOO">GitHub</a>
-      <a href="#ai">AI systems ↓</a>
-      <a href="#games">Games ↓</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>2024–now</b><span>Game Developer, Raccoons Games</span></div>
-      <div class="stat"><b>10 + 28</b><span>agents and skills in daily studio use</span></div>
-      <div class="stat"><b>1M+</b><span>downloads on a shipped puzzle game</span></div>
-      <div class="stat"><b>3</b><span>level generators with solvers synced to Unity</span></div>
-    </div>
-  </div>
+  <h1>Volodymyr Tverdokhlibov</h1>
+  <p class="role">Unity developer at Raccoons Games, Ukraine</p>
+  <p class="intro">I ship mobile and Steam games in Unity. For the last year I have also been building the tooling that lets coding agents work on our games: a task board that runs Claude Code and Codex on several projects at once, Unity tools they can drive, and checks that run before anything reaches me for review.</p>
+  <p class="contact"><a href="mailto:l2fxx6@gmail.com">l2fxx6@gmail.com</a><a href="https://github.com/gqwiOO">GitHub</a></p>
 </header>
 
-<nav><div class="wrap">
-  <a href="#pipeline">pipeline</a><a href="#ai">ai systems</a><a href="#games">games</a><a href="#skills">skills</a><a href="#contact">contact</a>
-</div></nav>
+<section id="agents">
+  <h2>Agent tooling</h2>
 
-<main class="wrap">
+  <!--VIDEO-->
 
-<section id="pipeline">
-  <h2>How a task goes from board to merged code</h2>
-  <p class="sub">Agents write the code; deterministic gates decide whether it can move on. An LLM reviewer and the owner see only what passed the gates.</p>
-  <div class="diagram">
-    <svg viewBox="0 0 900 250" role="img" aria-label="Pipeline: task board, orchestrator, worker agent in its own worktree, automated gates, review, owner approval, merge. Failed gates send feedback back to the worker.">
-      <defs>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker>
-      </defs>
-      <style>
-        .box { fill: #0c0e11; stroke-width: 1.5; rx: 10; }
-        .tl { font: 600 14px Inter, sans-serif; fill: #e6e8eb; }
-        .ts { font: 11.5px 'JetBrains Mono', monospace; fill: #9aa3ad; }
-        .ln { stroke: #9aa3ad; stroke-width: 1.4; fill: none; }
-      </style>
-      <rect class="box" x="10" y="70" width="120" height="78" stroke="#c4a7ff"/>
-      <text class="tl" x="70" y="100" text-anchor="middle">Task board</text>
-      <text class="ts" x="70" y="120" text-anchor="middle">orchi board</text>
-
-      <rect class="box" x="155" y="70" width="120" height="78" stroke="#c4a7ff"/>
-      <text class="tl" x="215" y="100" text-anchor="middle">Orchestrator</text>
-      <text class="ts" x="215" y="120" text-anchor="middle">route · brief</text>
-
-      <rect class="box" x="300" y="70" width="150" height="78" stroke="#f5b544"/>
-      <text class="tl" x="375" y="100" text-anchor="middle">Worker agent</text>
-      <text class="ts" x="375" y="120" text-anchor="middle">Claude / Codex</text>
-      <text class="ts" x="375" y="136" text-anchor="middle">own git worktree</text>
-
-      <rect class="box" x="475" y="60" width="160" height="98" stroke="#6ee7a0"/>
-      <text class="tl" x="555" y="86" text-anchor="middle">Automated gates</text>
-      <text class="ts" x="555" y="106" text-anchor="middle">compile · tests</text>
-      <text class="ts" x="555" y="122" text-anchor="middle">playtest · screens</text>
-      <text class="ts" x="555" y="138" text-anchor="middle">perf · visual diff</text>
-
-      <rect class="box" x="660" y="70" width="115" height="78" stroke="#67d4f0"/>
-      <text class="tl" x="717" y="100" text-anchor="middle">Review</text>
-      <text class="ts" x="717" y="120" text-anchor="middle">LLM · evidence</text>
-
-      <rect class="box" x="795" y="70" width="100" height="78" stroke="#67d4f0"/>
-      <text class="tl" x="845" y="100" text-anchor="middle">Owner</text>
-      <text class="ts" x="845" y="120" text-anchor="middle">OK · merge</text>
-
-      <path class="ln" d="M130,109 H153" marker-end="url(#ar)"/>
-      <path class="ln" d="M275,109 H298" marker-end="url(#ar)"/>
-      <path class="ln" d="M450,109 H473" marker-end="url(#ar)"/>
-      <path class="ln" d="M635,109 H658" marker-end="url(#ar)"/>
-      <path class="ln" d="M775,109 H793" marker-end="url(#ar)"/>
-      <path class="ln" d="M555,160 V205 H375 V150" marker-end="url(#ar)" stroke-dasharray="5 4"/>
-      <text class="ts" x="465" y="225" text-anchor="middle">gate failed → file:line feedback, retry (max 3, then escalate)</text>
-    </svg>
+  <div class="item">
+    <h3>orchi</h3>
+    <p class="meta">Rust daemon, SolidJS UI, Claude Code and Codex CLI · my project</p>
+    <p>A local task board for running coding agents on the studio's games. I write a request in plain words; a dispatcher sends it to the right project, where an orchestrator splits it into tasks and starts agents.</p>
+    <ul>
+      <li>Each task runs in its own git worktree and branch, and is squash-merged after I approve it.</li>
+      <li>An agent cannot mark a task ready without evidence: a video, screenshot or log.</li>
+      <li>When one engine gets close to its usage limit, new tasks go to the other one.</li>
+      <li>Long dispatcher sessions hand over to a fresh session with a short note when their context fills up.</li>
+    </ul>
   </div>
-  <p class="caption">Long-running orchestrator sessions rotate when their context fills; token use per session is tracked against account limits.</p>
-</section>
 
-<section id="ai">
-  <h2>AI systems I built</h2>
-  <p class="sub">All of these run on the studio's Unity games every day. Design and code are mine.</p>
-  <div class="cards">
+  <div class="item">
+    <h3>Unity tools for agents</h3>
+    <p class="meta">C#, Python · MCP for Unity, Unity CLI · my project</p>
+    <p>One small set of operations (state, console, exec, play, tests) over two different Unity bridges, so a project can switch bridges without changing any agent instructions.</p>
+    <ul>
+      <li>A command-line tool for headless compile and tests per worktree, with errors reported as file and line.</li>
+      <li>Offline scene snapshots: a 110,000-line scene file becomes a readable tree of about 1,100 lines.</li>
+      <li>Safe-area checks on device presets, performance baselines, and per-tool token logs to compare with and without a tool.</li>
+    </ul>
+  </div>
 
-    <div class="card">
-      <span class="tag t-orch">orchestration</span>
-      <h3>orchi</h3>
-      <p class="stack">Rust daemon · SolidJS UI · Claude Code &amp; Codex CLI</p>
-      <p>A local task board that runs coding agents across several Unity projects.</p>
-      <ul>
-        <li>A global dispatcher and one orchestrator per project break work down and route it.</li>
-        <li>Each task gets its own git worktree and branch, resumes its agent session, and is squash-merged when done.</li>
-        <li>Agent profiles are engine-agnostic: near an engine's usage limit, new tasks move to the other engine.</li>
-        <li>Evidence rules: a gameplay task cannot be marked ready without a fresh video.</li>
-      </ul>
-    </div>
+  <div class="item">
+    <h3>Delegatus</h3>
+    <p class="meta">TypeScript, Next.js · open-source project I adapted and extended</p>
+    <p>An open-source control panel for a fleet of agents. I set it up for our studio and extended it: task pipelines with checks between stages, usage tracking across accounts, and approvals through Telegram.</p>
+  </div>
 
-    <div class="card">
-      <span class="tag t-orch">orchestration</span>
-      <h3>Delegatus</h3>
-      <p class="stack">TypeScript · Next.js · MCP server</p>
-      <p>Control plane for the agent fleet, exposed to agents as an MCP server they call themselves.</p>
-      <ul>
-        <li>Multi-stage pipelines with checks between stages.</li>
-        <li>Fleet and usage view by engine, model, effort and account.</li>
-        <li>Telegram relay for owner approvals and prototype reviews.</li>
-        <li>Agents leave lessons after failures; a curation step turns them into rules.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <span class="tag t-tool">tooling · MCP</span>
-      <h3>Unity tool layer for agents</h3>
-      <p class="stack">C# · Python CLI · MCP for Unity · Unity CLI</p>
-      <p>One bridge-neutral interface (state, console, exec, refresh, play, tests) with adapters per backend, so moving a project to another bridge is one line of config.</p>
-      <ul>
-        <li>Headless Unity per worktree: compile, tests, exec, errors as file:line.</li>
-        <li>Offline scene snapshots: a 110k-line scene becomes a ~1.1k-line tree.</li>
-        <li>Safe-area and overlap checks across device presets; perf baselines.</li>
-        <li>Every tool call logged; A/B reports compare tokens and time with and without a tool.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <span class="tag t-code">code agents</span>
-      <h3>Agents &amp; skills</h3>
-      <p class="stack">Claude Code subagents, skills, hooks · 14 installable modules</p>
-      <p>Spec → implementer → code reviewer → unit-test enforcer, plus a project-manager agent for the task board, game-designer and level-designer agents.</p>
-      <ul>
-        <li>New Unity projects from a template that verifies compile, tests and boot.</li>
-        <li>Release gate: debug flags, SDK setup, signing, target SDK, 16 KB alignment.</li>
-        <li>Store screenshot sets captured from the running game.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <span class="tag t-tool">art · UI</span>
-      <h3>figmAI and content pipelines</h3>
-      <p class="stack">Figma plugin bridge · Unity Editor · Codex image generation · CapCut MCP</p>
-      <ul>
-        <li>Figma screen → Unity hierarchy with sprites, layout and TMP fonts, then a per-node visual parity check against the mockup and diff re-imports that keep scripts intact.</li>
-        <li>Screen concept generation from a tagged library of reference screens.</li>
-        <li>Video ads made by a pair: Claude as producer, Codex as art director.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <span class="tag t-qa">QA · levels</span>
-      <h3>Playtests and level tooling</h3>
-      <p class="stack">JavaScript · Node · Playwright · Python</p>
-      <ul>
-        <li>Level generators, solvers and editors for three Unity puzzle games, sharing one rules source with the game; verdicts cross-checked in Unity.</li>
-        <li>Headless playtest agent: finds unwinnable levels, softlocks and broken invariants.</li>
-        <li>Rule changes migrate existing levels instead of regenerating them.</li>
-      </ul>
-    </div>
-
+  <div class="item">
+    <h3>Agents and skills for Claude Code</h3>
+    <p class="meta">10 agents, about 28 skills, used on the studio's games</p>
+    <ul>
+      <li>A spec, implement, review and unit-test chain for Unity features.</li>
+      <li>Figma to Unity UI import with a visual check against the mockup.</li>
+      <li>Level generators with solvers for three puzzle games, sharing one set of rules with the game.</li>
+      <li>Headless playtests, a release checklist, store screenshots, and video ads.</li>
+    </ul>
   </div>
 </section>
 
 <section id="games">
   <h2>Games</h2>
-  <p class="sub">Shipped and in production at Raccoons Games: RTS, casual and hybrid, with top mobile publishers.</p>
-  <div class="games">
-    <a class="game" href="https://store.steampowered.com/app/3780060/Countryballs_Power_Protocol/"><b>Countryballs: Power Protocol</b><span>Steam</span></a>
-    <a class="game" href="https://play.google.com/store/apps/details?id=state.countryballs.dictators.world.war.idle"><b>Countryballs</b><span>Google Play</span></a>
-    <a class="game" href="https://play.google.com/store/apps/details?id=com.rg.math.solitaire"><b>Math Solitaire</b><span>Google Play</span></a>
-    <div class="game"><b>Puzzle game, 1M+ downloads</b><span>Mobile · under NDA</span></div>
-    <div class="game"><b>Web puzzle game</b><span>Web · under NDA</span></div>
-    <div class="game"><b>Prototypes</b><span>Many puzzle and casual prototypes on short deadlines</span></div>
-  </div>
+  <ul class="games">
+    <li><a href="https://store.steampowered.com/app/3780060/Countryballs_Power_Protocol/">Countryballs: Power Protocol</a> (Steam)</li>
+    <li><a href="https://play.google.com/store/apps/details?id=state.countryballs.dictators.world.war.idle">Countryballs</a> (Google Play)</li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.rg.math.solitaire">Math Solitaire</a> (Google Play)</li>
+    <li>A puzzle game with over 1M downloads (under NDA)</li>
+    <li>A web puzzle game (under NDA)</li>
+    <li>Many casual and puzzle prototypes made on short deadlines</li>
+  </ul>
 </section>
 
-<section id="skills">
+<section id="skills" class="skills">
   <h2>Skills</h2>
-  <div class="skills">
-    <div><h4>AI engineering</h4><p>Multi-agent orchestration, tool and MCP design, context management and prompt caching, automated gates, token and cost analytics</p></div>
-    <div><h4>Unity</h4><p>C#, Editor tooling, headless batchmode, Test Framework, optimization (CPU, GPU, memory, build size), Zenject, Photon, Steam SDK, publisher SDKs</p></div>
-    <div><h4>Other</h4><p>Python, Rust, TypeScript, Node.js, React, ASP.NET, Phaser, Git, Jenkins CI/CD, Figma</p></div>
-    <div><h4>Team</h4><p>Projects from concept to release, mentoring junior developers, managing artists. Ukrainian (native), English (B2)</p></div>
-  </div>
+  <p><b>Unity:</b> C#, Editor tools, batchmode, Test Framework, optimisation (CPU, GPU, memory, build size), Zenject, Photon, Steam SDK, publisher SDKs.</p>
+  <p><b>Agents:</b> Claude Code and Codex, MCP servers, tool design, context and cost control, automated checks.</p>
+  <p><b>Other:</b> Python, Rust, TypeScript, Node.js, React, ASP.NET, Phaser, Jenkins, Figma.</p>
+  <p><b>Team:</b> projects from first prototype to release, mentoring junior developers. Ukrainian (native), English (B2).</p>
 </section>
 
-</main>
+<footer>Write to me at <a href="mailto:l2fxx6@gmail.com">l2fxx6@gmail.com</a>.</footer>
 
-<footer id="contact">
-  <div class="wrap">
-    Open to roles building AI agents for game development. Write to <a href="mailto:l2fxx6@gmail.com">l2fxx6@gmail.com</a>.
-  </div>
-</footer>
-
+</div>
 </body>
 </html>
